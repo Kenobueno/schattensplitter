@@ -92,7 +92,20 @@ body {
 		</style>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
-
+<style>html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}#canvas{position:fixed;left:0;top:0}</style>
+<script>
+// S1 (Testrunde 4 #13d, #15): Spielfläche = sichtbarer Bereich (visualViewport), nicht die Fensterhöhe.
+// Am iPhone ist Safaris Fenster höher als der sichtbare Teil (Leisten) → Knöpfe unten waren angeschnitten.
+// Dazu canvas_resize_policy=0: Godot übernimmt die Grösse, die dieses Skript der Leinwand gibt.
+(function(){
+function fit(){var c=document.getElementById('canvas');if(!c){return;}var v=window.visualViewport;
+var w=v?v.width:window.innerWidth,h=v?v.height:window.innerHeight,r=window.devicePixelRatio||1;
+c.style.left=(v?v.offsetLeft:0)+'px';c.style.top=(v?v.offsetTop:0)+'px';c.style.width=w+'px';c.style.height=h+'px';
+var pw=Math.round(w*r),ph=Math.round(h*r);if(c.width!==pw||c.height!==ph){c.width=pw;c.height=ph;}}
+window.addEventListener('resize',fit);window.addEventListener('orientationchange',function(){setTimeout(fit,300);});
+if(window.visualViewport){window.visualViewport.addEventListener('resize',fit);window.visualViewport.addEventListener('scroll',fit);}
+document.addEventListener('DOMContentLoaded',fit);setInterval(fit,1000);})();
+</script>
 	</head>
 	<body>
 		<canvas id="canvas">
@@ -111,7 +124,7 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":70959324,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":71270508,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
